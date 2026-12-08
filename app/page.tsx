@@ -10,7 +10,7 @@ const facts = [
   { value: "24+ hrs", label: "of continuous monitoring by design" },
   { value: "0", label: "catheters, probes, or anesthesia" },
   { value: "3", label: "granted patents: US, Europe, Brazil" },
-  { value: "2015", label: "founded, spun out of the University of Utah" },
+  { value: "$2M", label: "seed round closed October 2026" },
 ];
 
 const steps = [
@@ -36,7 +36,7 @@ const audiences = [
     href: "/partners",
     kicker: "Investors & partners",
     title: "A patented platform for an underserved diagnostic market.",
-    body: "Protected in three jurisdictions and funded to date by non-dilutive awards, including an NSF SBIR Phase II.",
+    body: "Protected in three jurisdictions, with a $2 million seed round closed in October 2026 to fund multi-center clinical validation.",
     image: "/photos/engineering-bench.jpg",
     alt: "Engineers testing an electronic prototype at a lab bench",
   },

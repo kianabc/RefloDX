@@ -58,20 +58,26 @@ export type Person = {
   name: string;
   role: string;
   linkedin?: string;
-  note?: string;
+  photo?: string;
+  bio?: string;
 };
 
-// Bios and headshots are intentionally left out until the team supplies them.
+// Bios use only facts from published sources (University of Utah Health,
+// Utah Governor's Office of Economic Opportunity, RefloDx press releases).
+// Add `photo` and `bio` for the remaining people when the team supplies them.
 export const leadership: Person[] = [
   {
-    name: "Gregory Critchfield",
-    role: "Chief Executive Officer",
+    name: "Gregory Critchfield, M.D., M.S.",
+    role: "Chair & Chief Executive Officer",
     linkedin: "https://www.linkedin.com/in/gregory-critchfield-a1402944/",
+    photo: "/team/gregory-critchfield.jpg",
+    bio: "A physician and diagnostics executive. Dr. Critchfield was president of Myriad Genetic Laboratories from 1998 to 2010 and Chief Medical and Science Officer of Quest Diagnostics before that. As chairman and CEO of Sera Prognostics he led the company from scientific discovery to the public markets. He served 15 years as an NIH grant reviewer and study section chair, holds an M.D. from the University of Utah and an M.S. in biophysical sciences from the University of Minnesota, and received the Utah Governor's Medal for Science and Technology.",
   },
   {
     name: "Rudy Wilcox",
     role: "Founder & Chief Technology Officer",
-    note: "Founded RefloDx in 2015",
+    photo: "/team/rudy-wilcox.jpg",
+    bio: "Rudy founded RefloDx while earning his master's in biomedical engineering at the University of Utah, after clinicians asked his team for a better way to detect reflux. He previously worked at Blackrock Neurotech on technology for people with neurological disorders. He took the idea from a second-place finish at the university's Bench to Bedside competition through NSF Phase I and Phase II awards.",
   },
   {
     name: "David Clark Dobson",
@@ -91,6 +97,21 @@ export const board: Person[] = [
     role: "Board Observer",
     linkedin: "https://www.linkedin.com/in/theodoreespiritu/",
   },
+];
+
+export const investors = [
+  "Crocker Ventures",
+  "Wild Tree Ventures",
+  "Convoi Ventures",
+  "Nucleus Fund",
+  "Park City Angels",
+  "TransAtlantic Angels",
+];
+
+export const collaborators = [
+  "University of Utah",
+  "Mass General Brigham / Brigham and Women's Hospital",
+  "Medical College of Wisconsin",
 ];
 
 export const advisorySpecialties = [

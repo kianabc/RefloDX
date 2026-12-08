@@ -179,23 +179,34 @@ export function PatentList() {
 
 export function PeopleGrid({ people }: { people: Person[] }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-4 lg:grid-cols-2">
       {people.map((p) => (
-        <li key={p.name} className="reveal flex items-start gap-4 rounded-2xl border border-line bg-white p-6">
-          <span
-            aria-hidden
-            className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-soft font-display text-lg font-semibold text-white"
-          >
-            {p.name
-              .split(" ")
-              .map((w) => w[0])
-              .filter((_, i, a) => i === 0 || i === a.length - 1)
-              .join("")}
-          </span>
+        <li key={p.name} className="reveal flex items-start gap-5 rounded-3xl border border-line bg-white p-6 sm:p-7">
+          {p.photo ? (
+            <Image
+              src={p.photo}
+              alt={`Portrait of ${p.name}`}
+              width={480}
+              height={480}
+              className="h-20 w-20 shrink-0 rounded-2xl object-cover sm:h-24 sm:w-24"
+            />
+          ) : (
+            <span
+              aria-hidden
+              className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand to-brand-soft font-display text-2xl font-semibold text-white sm:h-24 sm:w-24"
+            >
+              {p.name
+                .split(",")[0]
+                .split(" ")
+                .map((w) => w[0])
+                .filter((_, i, a) => i === 0 || i === a.length - 1)
+                .join("")}
+            </span>
+          )}
           <div>
-            <h3 className="font-display text-lg font-semibold text-ink">{p.name}</h3>
-            <p className="text-sm text-ink-soft">{p.role}</p>
-            {p.note && <p className="mt-1 text-xs text-ink-mute">{p.note}</p>}
+            <h3 className="font-display text-lg font-semibold leading-snug text-ink">{p.name}</h3>
+            <p className="text-sm font-medium text-brand">{p.role}</p>
+            {p.bio && <p className="mt-3 text-sm leading-relaxed text-ink-soft">{p.bio}</p>}
             {p.linkedin && (
               <a
                 href={p.linkedin}

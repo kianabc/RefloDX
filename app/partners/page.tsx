@@ -3,11 +3,12 @@ import Image from "next/image";
 import { ContactForm } from "@/components/forms";
 import { PatentList, Section, SupporterGrid } from "@/components/sections";
 import { Arrow, ButtonLink, PageHero, SectionHeading } from "@/components/ui";
+import { collaborators, investors } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "For investors and partners",
   description:
-    "RefloDx is developing a patented, non-invasive reflux diagnostic, supported by an NSF SBIR Phase II award and close ties to the University of Utah.",
+    "RefloDx is developing a patented, non-invasive reflux diagnostic, backed by a $2 million seed round, NSF awards, and close ties to the University of Utah.",
 };
 
 const thesis = [
@@ -24,16 +25,16 @@ const thesis = [
     d: "A small portable system, with no imaging and no operator, is designed to move testing out of the hospital.",
   },
   {
-    t: "Capital-efficient progress",
-    d: "Milestones to date have been reached on grants and competition awards, including NSF SBIR Phase II and a Utah TAP grant.",
+    t: "Funded through validation",
+    d: "A $2 million seed round closed in October 2026, on top of NSF Phase I and Phase II awards, to complete development and a multi-center validation study.",
   },
   {
-    t: "Clinical guidance built in",
-    d: "An advisory board spanning gastroenterology, otolaryngology, radiology, and echocardiography.",
+    t: "Leading clinical collaborators",
+    d: "Laryngologists, gastroenterologists, and speech-language pathologists at the University of Utah, Mass General Brigham, and the Medical College of Wisconsin.",
   },
   {
-    t: "An engineering-led team",
-    d: "Founders with backgrounds across electrical, computer, mechanical, chemical, and biomedical engineering, plus regulatory affairs.",
+    t: "Experienced leadership",
+    d: "Led by Gregory Critchfield, M.D., former president of Myriad Genetic Laboratories and CEO of Sera Prognostics through its IPO, with an engineering-led founding team.",
   },
 ];
 
@@ -66,6 +67,63 @@ export default function Partners() {
         </div>
       </Section>
 
+      <section className="relative overflow-hidden bg-night">
+        <div aria-hidden className="chart-grid-dark absolute inset-0" />
+        <div className="relative mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
+          <SectionHeading
+            tone="dark"
+            eyebrow="The opportunity"
+            title="Most patients are treated on a presumption."
+            lead="Clinical consensus now recommends objective evidence of reflux before long-term drug treatment. The best current test is an invasive catheter that few patients can access."
+          />
+          <dl className="mt-14 grid gap-4 lg:grid-cols-3">
+            {[
+              { v: "15–25M", l: "people in the U.S. see a physician each year for persistent throat and voice symptoms (estimated)" },
+              { v: "<5%", l: "of patients have access to current catheter-based reflux testing" },
+              { v: "$70B", l: "estimated 2026 U.S. healthcare expense to work up symptoms and treat LPR" },
+            ].map((x) => (
+              <div key={x.v} className="reveal rounded-3xl border border-white/10 bg-white/[0.04] p-8">
+                <dd className="font-display text-5xl font-semibold text-white">{x.v}</dd>
+                <dt className="mt-3 text-sm leading-relaxed text-white/65">{x.l}</dt>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 text-xs text-white/45">
+            Figures as cited, with references, in the RefloDx press release of October 22, 2026.
+          </p>
+        </div>
+      </section>
+
+      <Section>
+        <div className="grid gap-14 lg:grid-cols-2">
+          <div>
+            <SectionHeading
+              eyebrow="Seed round, October 2026"
+              title="$2 million to reach blinded validation."
+              lead="Proceeds complete device and algorithm development and fund a multi-center clinical study, with blinded validation data expected in 2027. Successful validation is intended to support a future FDA marketing submission and pursuit of reimbursement codes."
+            />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="reveal rounded-3xl border border-line bg-mist p-7">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-mute">Investors</h3>
+              <ul className="mt-4 space-y-2.5 font-display font-semibold text-ink">
+                {investors.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="reveal rounded-3xl border border-line bg-mist p-7">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-mute">Clinical collaborators</h3>
+              <ul className="mt-4 space-y-2.5 font-display font-semibold text-ink">
+                {collaborators.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </Section>
+
       <Section tone="mist">
         <SectionHeading eyebrow="Intellectual property" title="Granted patents." />
         <div className="mt-12">
@@ -76,7 +134,7 @@ export default function Partners() {
       <Section>
         <SectionHeading
           eyebrow="Support to date"
-          title="Validated by competitive, non-dilutive funding."
+          title="Backed by competitive, non-dilutive awards too."
         />
         <div className="mt-12">
           <SupporterGrid />

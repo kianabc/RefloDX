@@ -9,25 +9,28 @@ export const metadata: Metadata = {
   description: "Company milestones and updates from RefloDx.",
 };
 
-// Add dated posts here as they are published. Newest first.
-const posts: { date: string; tag: string; title: string; body: string }[] = [
+// Add posts here as they are published. Newest first.
+const posts: { date: string; tag: string; title: string; body: string; href?: string }[] = [
   {
-    date: "Milestone",
+    date: "October 22, 2026",
     tag: "Funding",
-    title: "RefloDx receives NSF SBIR Phase II award",
-    body: "The National Science Foundation award supports continued development of SondeFlux™.",
+    title: "RefloDx closes $2 million seed round to advance noninvasive testing for chronic throat and voice symptoms",
+    body: "The financing funds device and algorithm development and a multi-center clinical development and blinded validation study of SondeFlux™. Investors include Crocker Ventures, Wild Tree Ventures, Convoi Ventures, Nucleus Fund, Park City Angels, and TransAtlantic Angels.",
+    href: "https://www.utahbusiness.com/press-releases/2026/10/22/reflodx-closes-2-million-seed-round-advance-noninvasive-testing-chronic-throat/",
   },
   {
-    date: "Milestone",
-    tag: "Funding",
-    title: "State of Utah awards TAP grant",
-    body: "Utah's Technology Acceleration Program backs RefloDx's work on non-invasive reflux detection.",
+    date: "May 30, 2023",
+    tag: "Profile",
+    title: "RefloDx creates noninvasive tool to detect gastroesophageal reflux",
+    body: "The Utah Governor's Office of Economic Opportunity profiles founder Rudy Wilcox and the path from a University of Utah pitch competition to NSF Phase II funding.",
+    href: "https://business.utah.gov/archive/reflodx-creates-noninvasive-tool-to-detect-gastroesophageal-reflux/",
   },
   {
-    date: "Milestone",
-    tag: "Intellectual property",
-    title: "SondeFlux™ patents granted in the US, Europe, and Brazil",
-    body: "US 10,617,387 B2, EP 3,506,816 B1, and BR 112019003315-7 cover the method and device.",
+    date: "February 15, 2023",
+    tag: "Funding",
+    title: "RefloDx receives $1 million from the National Science Foundation",
+    body: "The NSF Phase II award supports continued development of a noninvasive method for detecting and quantifying bolus material in the upper esophagus. It follows two Phase I awards totaling $500,000.",
+    href: "https://business.utah.gov/archive/utah-company-reflodx-receives-1-million-to-develop-non-invasive-diagnostic-device/",
   },
 ];
 
@@ -37,7 +40,7 @@ export default function News() {
       <PageHero
         eyebrow="News"
         title="Milestones and updates."
-        lead="Progress from the RefloDx team on funding, intellectual property, and development."
+        lead="Funding, clinical progress, and coverage of the RefloDx team."
       />
       <Section>
         <div className="grid gap-14 lg:grid-cols-[1.5fr_1fr]">
@@ -50,6 +53,16 @@ export default function News() {
                 </div>
                 <h2 className="mt-4 text-2xl font-semibold leading-tight text-ink">{p.title}</h2>
                 <p className="mt-2 leading-relaxed text-ink-soft">{p.body}</p>
+                {p.href && (
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+                  >
+                    Read more <span aria-hidden>↗</span>
+                  </a>
+                )}
               </li>
             ))}
           </ul>

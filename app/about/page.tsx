@@ -14,12 +14,7 @@ const timeline = [
   {
     when: "2015",
     t: "RefloDx is founded",
-    d: "Four founders with engineering backgrounds set out to build better diagnostic devices.",
-  },
-  {
-    when: "Origins",
-    t: "Spun out of the University of Utah",
-    d: "The company emerges from the Center for Medical Innovation and keeps close ties to the university's academic medical center.",
+    d: "Four founders with engineering backgrounds spin out of the University of Utah's Center for Medical Innovation.",
   },
   {
     when: "Discovery",
@@ -37,9 +32,14 @@ const timeline = [
     d: "The SondeFlux method and device are patented in the United States, Europe, and Brazil.",
   },
   {
-    when: "Today",
-    t: "NSF SBIR Phase II",
-    d: "A National Science Foundation SBIR Phase II award supports continued development.",
+    when: "2023",
+    t: "NSF Phase II award",
+    d: "A $1 million National Science Foundation Phase II award supports continued development.",
+  },
+  {
+    when: "2026",
+    t: "$2 million seed round",
+    d: "Financing closes to complete development and run a multi-center clinical validation study.",
   },
 ];
 
@@ -84,7 +84,7 @@ export default function About() {
 
       <Section tone="mist">
         <SectionHeading eyebrow="Milestones" title="How we got here." />
-        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {timeline.map((m) => (
             <li key={m.t} className="reveal relative rounded-3xl border border-line bg-white p-8">
               <span className="inline-block rounded-full bg-lilac px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand">
