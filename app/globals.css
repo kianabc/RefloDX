@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --color-ink: #14102b;
+  --color-ink-soft: #4a4563;
+  --color-ink-mute: #736e8a;
+  --color-line: #e7e2f0;
+  --color-paper: #ffffff;
+  --color-mist: #f7f5fb;
+  --color-lilac: #efe9f8;
+  --color-brand: #5d2685;
+  --color-brand-deep: #3d1660;
+  --color-brand-soft: #8a56b3;
+  --color-signal: #f04e23;
+  --color-amber: #f57c20;
+  --color-night: #120b26;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: #5d2685;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Fine grid used behind heroes: evokes clinical chart paper */
+.chart-grid {
+  background-image:
+    linear-gradient(to right, rgb(93 38 133 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(93 38 133 / 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
+}
+
+.chart-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, #000 20%, transparent 100%);
+}
+
+/* Scroll reveal, CSS only. Browsers without scroll timelines show content normally. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+/* Signal trace animation */
+@keyframes trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes wave-out {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scale(0.7);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(46px) scale(1.25);
+  }
+}
+@keyframes bolus-rise {
+  0%,
+  10% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translateY(-250px);
+    opacity: 0;
+  }
+}
+
+.trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trace 3.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+}
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+.wave-out {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: wave-out 2.4s ease-out infinite;
+}
+.bolus-rise {
+  animation: bolus-rise 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .trace {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .pulse-ring,
+  .wave-out {
+    animation: none;
+    opacity: 0.5;
+  }
+  .bolus-rise {
+    animation: none;
+    opacity: 1;
+    transform: translateY(-120px);
+  }
 }
