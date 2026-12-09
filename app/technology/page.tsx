@@ -51,7 +51,7 @@ export default function Technology() {
               ))}
             </ul>
           </div>
-          <div>
+          <div >
             <SensingDiagram />
           </div>
         </div>
@@ -64,10 +64,9 @@ export default function Technology() {
           lead="Current methods often lack quantifiable data that correlate symptoms with reflux events. SondeFlux is being built to provide it."
         />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {measures.map((m, i) => (
-            <div key={m.name} className="border-t border-ink pt-5 pr-6">
-              <span className="font-mono text-xs text-signal">0{i + 1}</span>
-              <h3 className="mt-5 font-display text-2xl leading-tight text-ink">{m.name}</h3>
+          {measures.map((m) => (
+            <div key={m.name} className="rounded-3xl border border-line bg-white p-7">
+              <h3 className="text-xl font-semibold text-ink">{m.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{m.body}</p>
             </div>
           ))}
@@ -76,13 +75,13 @@ export default function Technology() {
 
       <Section>
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
-          <div className="relative aspect-[4/5] overflow-hidden  lg:aspect-[4/4.6]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] lg:aspect-[4/4.6]">
             <Image
               src="/photos/electronics-lab.jpg"
               alt="An engineer inspecting a circuit board under a microscope"
               fill
               sizes="(min-width: 1024px) 520px, 100vw"
-              className="photo object-cover"
+              className="object-cover"
             />
           </div>
           <div>
@@ -93,12 +92,12 @@ export default function Technology() {
             />
             <ol className="mt-10 space-y-3">
               {workflow.map((w, i) => (
-                <li key={w.t} className="flex gap-5 border-l-2 border-signal pl-5 py-1">
-                  <span className="w-8 shrink-0 font-mono text-xs text-signal pt-1.5">
+                <li key={w.t} className="flex gap-5 rounded-2xl border border-line bg-mist p-5">
+                  <span className="w-6 shrink-0 font-display text-2xl font-semibold text-brand">
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="font-display text-xl text-ink">{w.t}</h3>
+                    <h3 className="font-display text-lg font-semibold text-ink">{w.t}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-ink-soft">{w.d}</p>
                   </div>
                 </li>

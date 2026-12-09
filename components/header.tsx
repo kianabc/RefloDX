@@ -11,8 +11,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink bg-paper">
-      <div className="mx-auto flex h-[72px] w-full max-w-[1240px] items-center justify-between px-5 sm:px-10">
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-white/85 backdrop-blur-xl">
+      <div className="mx-auto flex h-[68px] w-full max-w-[1200px] items-center justify-between px-5 sm:px-8">
         <Link href="/" aria-label="RefloDx home" onClick={() => setOpen(false)}>
           <Image
             src="/brand/logo-horizontal.png"
@@ -24,7 +24,7 @@ export function Header() {
           />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {nav.map((item) => {
             const active = pathname === item.href;
             return (
@@ -32,43 +32,54 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`border-b py-1 text-[0.9rem] transition-colors ${
-                  active
-                    ? "border-signal text-ink"
-                    : "border-transparent text-ink-soft hover:border-ink hover:text-ink"
+                className={`px-3 py-2 text-sm font-medium transition-colors ${
+                  active ? "text-brand" : "text-ink-soft hover:text-ink"
                 }`}
               >
                 {item.label}
               </Link>
             );
           })}
+        </nav>
+
+        <div className="flex items-center gap-2">
           <Link
             href="/contact"
-            className="border border-ink px-4 py-2 text-[0.9rem] font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
+            className="hidden rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep sm:inline-flex"
           >
             Contact
           </Link>
-        </nav>
-
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
-          className="border border-ink px-3 py-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink lg:hidden"
-        >
-          {open ? "Close" : "Menu"}
-        </button>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+            className="grid h-10 w-10 place-items-center rounded-lg border border-line text-ink lg:hidden"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
+              {open ? (
+                <path d="M4 4l10 10M14 4 4 14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              ) : (
+                <path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-ink bg-paper px-5 pb-6 lg:hidden">
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile"
+          className="border-t border-line bg-white px-5 pb-6 pt-3 lg:hidden"
+        >
           {[...nav, { href: "/contact", label: "Contact" }].map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="block border-b border-line py-4 font-display text-2xl text-ink"
+              className="block border-b border-line/70 py-3.5 text-base font-medium text-ink"
             >
               {item.label}
             </Link>

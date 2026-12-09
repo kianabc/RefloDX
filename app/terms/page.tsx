@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Terms of use" };
 export default function Terms() {
   return (
     <Container className="max-w-3xl py-20 sm:py-28">
-      <p className="bg-[#fff1ec] px-4 py-3 text-sm text-[#a3300f]">
+      <p className="rounded-xl bg-[#fff1ec] px-4 py-3 text-sm text-[#a3300f]">
         Draft for legal review. Replace with counsel-approved text before launch.
       </p>
       <h1 className="mt-8 text-4xl font-semibold text-ink sm:text-5xl">Terms of use</h1>

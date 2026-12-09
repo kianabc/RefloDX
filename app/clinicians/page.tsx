@@ -36,13 +36,13 @@ export default function Clinicians() {
 
       <Section>
         <div className="grid items-center gap-14 lg:grid-cols-2">
-          <div className="relative aspect-[4/3] overflow-hidden ">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
             <Image
               src="/photos/clinical-review.jpg"
               alt="Clinicians reviewing information together"
               fill
               sizes="(min-width: 1024px) 560px, 100vw"
-              className="photo object-cover"
+              className="object-cover"
             />
           </div>
           <div>
@@ -67,8 +67,8 @@ export default function Clinicians() {
         <SectionHeading eyebrow="Intended outputs" title="What each study is designed to report." />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {measures.map((m) => (
-            <div key={m.name} className="border-t border-ink pt-5 pr-6">
-              <h3 className="font-display text-2xl leading-tight text-ink">{m.name}</h3>
+            <div key={m.name} className="rounded-3xl border border-line bg-white p-7">
+              <h3 className="text-xl font-semibold text-ink">{m.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{m.body}</p>
             </div>
           ))}
@@ -85,18 +85,18 @@ export default function Clinicians() {
             />
             <ul className="mt-8 grid grid-cols-2 gap-3">
               {advisorySpecialties.map((s) => (
-                <li key={s} className="border-t border-ink py-3 font-display text-xl text-ink">
+                <li key={s} className="rounded-2xl border border-line bg-mist px-5 py-4 font-display font-semibold text-ink">
                   {s}
                 </li>
               ))}
             </ul>
-            <p className="mt-8 border-l-2 border-signal pl-5 py-1 text-sm leading-relaxed text-ink-soft">
+            <p className="mt-8 rounded-2xl border border-line bg-white p-5 text-sm leading-relaxed text-ink-soft">
               SondeFlux is investigational. It is not available for clinical
               use, and nothing here is intended to guide patient care.
             </p>
           </div>
-          <div id="collaborate" className="scroll-mt-28 border border-ink bg-white p-7 sm:p-10">
-            <h2 className="font-display text-2xl leading-tight text-ink">Interested in collaborating?</h2>
+          <div id="collaborate" className="scroll-mt-28 rounded-[2rem] border border-line bg-mist p-7 sm:p-10">
+            <h2 className="text-2xl font-semibold text-ink">Interested in collaborating?</h2>
             <p className="mb-7 mt-2 text-ink-soft">
               Tell us about your practice or research and we will follow up.
             </p>

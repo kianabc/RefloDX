@@ -5,8 +5,8 @@ import { Container } from "./ui";
 
 export function NoticeBar() {
   return (
-    <div className="bg-ink text-paper/80">
-      <Container className="py-2 font-mono text-[0.66rem] uppercase leading-snug tracking-[0.12em]">
+    <div className="bg-night text-white/80">
+      <Container className="py-2 text-center text-[0.72rem] leading-snug tracking-wide">
         Investigational device. Not available for commercial sale and not
         cleared by the FDA.
       </Container>
@@ -16,7 +16,7 @@ export function NoticeBar() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-ink">
+    <footer className="border-t border-line bg-mist">
       <Container className="py-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
@@ -34,13 +34,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-[0.68rem] font-normal uppercase tracking-[0.14em] text-ink-mute">
+            <h3 className="text-sm font-semibold text-ink">
               Explore
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-ink-soft hover:text-signal">
+                  <Link href={item.href} className="text-ink-soft hover:text-brand">
                     {item.label}
                   </Link>
                 </li>
@@ -49,7 +49,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-[0.68rem] font-normal uppercase tracking-[0.14em] text-ink-mute">
+            <h3 className="text-sm font-semibold text-ink">
               Contact
             </h3>
             <address className="mt-4 space-y-2.5 text-sm not-italic text-ink-soft">
@@ -59,12 +59,12 @@ export function Footer() {
                 {site.address.city}, {site.address.region} {site.address.postal}
               </p>
               <p>
-                <a href={`mailto:${site.email}`} className="border-b border-ink text-ink hover:border-signal hover:text-signal">
+                <a href={`mailto:${site.email}`} className="font-medium text-brand hover:underline">
                   {site.email}
                 </a>
               </p>
               <p>
-                <Link href="/contact" className="hover:text-signal">
+                <Link href="/contact" className="hover:text-brand">
                   Send us a message
                 </Link>
               </p>
@@ -72,7 +72,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-[0.68rem] font-normal uppercase tracking-[0.14em] text-ink-mute">
+            <h3 className="text-sm font-semibold text-ink">
               Patents
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-ink-soft">
@@ -85,7 +85,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 max-w-4xl border-t border-ink pt-5 text-xs leading-relaxed text-ink-soft">
+        <div className="mt-14 rounded-2xl border border-line bg-white p-5 text-xs leading-relaxed text-ink-soft">
           <strong className="font-semibold text-ink">Important information. </strong>
           {site.disclaimer} Statements on this site describe design goals and
           intended use under development. They are not claims of safety or
@@ -99,10 +99,10 @@ export function Footer() {
             {site.address.postal}
           </p>
           <div className="flex gap-5">
-            <Link href="/privacy" className="hover:text-signal">
+            <Link href="/privacy" className="hover:text-brand">
               Privacy
             </Link>
-            <Link href="/terms" className="hover:text-signal">
+            <Link href="/terms" className="hover:text-brand">
               Terms
             </Link>
           </div>

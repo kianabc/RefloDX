@@ -70,13 +70,13 @@ export default function About() {
               Utah and the State of Utah.
             </p>
           </div>
-          <div className="relative aspect-[4/5] overflow-hidden  lg:aspect-[4/4.4]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] lg:aspect-[4/4.4]">
             <Image
               src="/photos/engineering-bench.jpg"
               alt="Engineers testing an electronic prototype at a lab bench"
               fill
               sizes="(min-width: 1024px) 500px, 100vw"
-              className="photo object-cover"
+              className="object-cover"
             />
           </div>
         </div>
@@ -86,11 +86,11 @@ export default function About() {
         <SectionHeading eyebrow="Milestones" title="Company history." />
         <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {timeline.map((m) => (
-            <li key={m.t} className="relative border-t border-ink pt-5 pr-6">
-              <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-signal">
-                {m.when}
-              </span>
-              <h3 className="mt-5 font-display text-2xl leading-tight text-ink">{m.t}</h3>
+            <li key={m.t} className="relative rounded-3xl border border-line bg-white p-8">
+              <h3 className="text-xl font-semibold text-ink">
+                {/^\d{4}$/.test(m.when) && <span className="text-brand">{m.when}. </span>}
+                {m.t}
+              </h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{m.d}</p>
             </li>
           ))}
@@ -102,16 +102,15 @@ export default function About() {
         <div className="mt-12">
           <PeopleGrid people={leadership} />
         </div>
-        <h3 className="mt-16 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-mute">Board</h3>
+        <h3 className="mt-16 text-2xl font-semibold text-ink">Board</h3>
         <div className="mt-5">
           <PeopleGrid people={board} />
         </div>
-        <h3 className="mt-16 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-mute">
-          Clinical advisory board specialties
-        </h3>
-        <ul className="mt-5 flex flex-wrap gap-2.5">
+        <h3 className="mt-16 text-2xl font-semibold text-ink">Clinical advisory board</h3>
+        <p className="mt-2 text-ink-soft">Physician advisors in four specialties.</p>
+        <ul className="mt-3 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
           {advisorySpecialties.map((s) => (
-            <li key={s} className="border border-ink/50 px-3 py-1.5 text-sm text-ink">
+            <li key={s} className="border-b border-line py-3 text-ink">
               {s}
             </li>
           ))}

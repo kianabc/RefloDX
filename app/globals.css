@@ -1,23 +1,22 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, sans-serif;
 
-  --color-ink: #1b1815;
-  --color-ink-soft: #4b453e;
-  --color-ink-mute: #7a7268;
-  --color-line: #d8d1c4;
-  --color-paper: #f6f3ec;
-  --color-mist: #ece7dc;
-  --color-lilac: #e4ddef;
-  --color-brand: #4f2277;
-  --color-brand-deep: #36164f;
-  --color-brand-soft: #7d5aa0;
-  --color-signal: #d2401c;
-  --color-amber: #e8894a;
-  --color-night: #1b1815;
+  --color-ink: #14102b;
+  --color-ink-soft: #4a4563;
+  --color-ink-mute: #736e8a;
+  --color-line: #e7e2f0;
+  --color-paper: #ffffff;
+  --color-mist: #f7f5fb;
+  --color-lilac: #efe9f8;
+  --color-brand: #5d2685;
+  --color-brand-deep: #3d1660;
+  --color-brand-soft: #8a56b3;
+  --color-signal: #f04e23;
+  --color-amber: #f57c20;
+  --color-night: #2a1245;
 }
 
 html {
@@ -33,15 +32,11 @@ body {
 }
 
 h1,
-h2 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
+h2,
 h3,
 h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -50,68 +45,81 @@ p {
 }
 
 ::selection {
-  background: #1b1815;
-  color: #f6f3ec;
+  background: #5d2685;
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-signal);
+  outline: 2px solid var(--color-brand);
   outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* Sections number themselves, the way a report does. */
-main {
-  counter-reset: section;
-}
-.eyebrow-num::before {
-  counter-increment: section;
-  content: counter(section, decimal-leading-zero) "\2002/\2002";
-  color: var(--color-signal);
-}
-
-/* Superscript reference markers */
-sup.ref {
-  font-family: var(--font-mono);
-  font-size: 0.62em;
-  color: var(--color-signal);
-  margin-left: 1px;
-}
-
-/* Photographs: slightly muted so they sit with the paper tone */
-.photo {
-  filter: saturate(0.82) contrast(1.02);
-}
-
+/* Signal trace animation */
 @keyframes trace {
   to {
     stroke-dashoffset: 0;
   }
 }
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes wave-out {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scale(0.7);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(46px) scale(1.25);
+  }
+}
 @keyframes bolus-rise {
   0%,
-  8% {
+  10% {
     transform: translateY(0);
     opacity: 0;
   }
-  16% {
+  20% {
     opacity: 1;
   }
-  84% {
+  80% {
     opacity: 1;
   }
-  92%,
+  90%,
   100% {
     transform: translateY(-250px);
     opacity: 0;
   }
 }
+
 .trace {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: trace 2.8s ease-out 0.2s forwards;
+  animation: trace 3.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+}
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+.wave-out {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: wave-out 2.4s ease-out infinite;
 }
 .bolus-rise {
-  animation: bolus-rise 7s linear infinite;
+  animation: bolus-rise 6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -121,6 +129,11 @@ sup.ref {
   .trace {
     animation: none;
     stroke-dashoffset: 0;
+  }
+  .pulse-ring,
+  .wave-out {
+    animation: none;
+    opacity: 0.5;
   }
   .bolus-rise {
     animation: none;

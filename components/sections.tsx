@@ -44,20 +44,20 @@ const cols = ["SondeFlux™ (in development)", "pH probe study", "Combined pH / 
 
 export function ComparisonTable() {
   return (
-    <div className="overflow-x-auto border-y border-ink">
+    <div className="overflow-x-auto rounded-3xl border border-line bg-white">
       <table className="w-full min-w-[760px] border-collapse text-left text-sm">
         <caption className="sr-only">
           How SondeFlux is designed to compare with current approaches to reflux diagnosis
         </caption>
         <thead>
           <tr>
-            <th className="w-[17%]" />
+            <th className="w-[18%] p-5" />
             {cols.map((c, i) => (
               <th
                 key={c}
                 scope="col"
-                className={`px-5 py-4 align-bottom text-[0.9rem] font-medium ${
-                  i === 0 ? "bg-ink text-paper" : "text-ink"
+                className={`p-5 align-bottom font-display text-[0.95rem] font-semibold ${
+                  i === 0 ? "rounded-t-2xl bg-brand text-white" : "text-ink"
                 }`}
               >
                 {c}
@@ -66,15 +66,19 @@ export function ComparisonTable() {
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) => (
+          {rows.map((r, ri) => (
             <tr key={r.label} className="border-t border-line">
-              <th scope="row" className="px-0 py-4 pr-5 font-mono text-[0.68rem] font-normal uppercase tracking-[0.12em] text-ink-mute">
+              <th scope="row" className="p-5 text-sm font-semibold text-ink">
                 {r.label}
               </th>
               {r.values.map((v, i) => (
                 <td
                   key={i}
-                  className={`px-5 py-4 leading-snug ${i === 0 ? "bg-mist font-medium text-ink" : "text-ink-soft"}`}
+                  className={`p-5 leading-snug ${
+                    i === 0
+                      ? `bg-lilac/70 font-medium text-brand-deep ${ri === rows.length - 1 ? "rounded-b-2xl" : ""}`
+                      : "text-ink-soft"
+                  }`}
                 >
                   {v}
                 </td>
@@ -83,7 +87,7 @@ export function ComparisonTable() {
           ))}
         </tbody>
       </table>
-      <p className="border-t border-line py-4 font-mono text-[0.68rem] leading-relaxed text-ink-mute">
+      <p className="border-t border-line px-5 py-4 text-xs leading-relaxed text-ink-mute">
         The SondeFlux column describes design goals for an investigational
         device, not established performance. Characteristics of current methods
         are general and vary by institution and patient.
@@ -95,14 +99,14 @@ export function ComparisonTable() {
 export function FaqList({ limit }: { limit?: number }) {
   const items = limit ? faqs.slice(0, limit) : faqs;
   return (
-    <div className="border-t border-ink">
+    <div className="divide-y divide-line rounded-3xl border border-line bg-white">
       {items.map((f) => (
-        <details key={f.q} className="group border-b border-line py-5">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-[1.3rem] leading-snug text-ink [&::-webkit-details-marker]:hidden">
+        <details key={f.q} className="group px-6 py-5 sm:px-8">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-[1.05rem] font-semibold text-ink [&::-webkit-details-marker]:hidden">
             {f.q}
             <span
               aria-hidden
-              className="shrink-0 font-mono text-lg text-signal transition-transform group-open:rotate-45"
+              className="shrink-0 text-2xl font-light leading-none text-brand transition-transform group-open:rotate-45"
             >
               +
             </span>
@@ -134,34 +138,38 @@ export function FaqJsonLd() {
 
 export function SupporterGrid() {
   return (
-    <ul className="grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
-      {supporters.map((s, i) => (
-        <li key={s.name} className={`border-b border-line py-7 sm:pr-8 lg:border-b-0 ${i > 0 ? "lg:border-l lg:border-line lg:pl-8" : ""}`}>
-          <div className="flex h-14 items-center">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {supporters.map((s) => (
+        <div key={s.name} className="flex flex-col rounded-2xl border border-line bg-white p-6">
+          <div className="flex h-16 items-center">
             {s.logo ? (
-              <Image src={s.logo} alt="" width={120} height={120} className="h-14 w-auto object-contain mix-blend-multiply" />
+              <Image src={s.logo} alt="" width={120} height={120} className="h-16 w-auto object-contain" />
             ) : (
-              <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-mute">
-                {s.name === "State of Utah" ? "Grant" : "Origin"}
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-lilac font-display text-lg font-bold text-brand">
+                {s.name
+                  .split(" ")
+                  .filter((w) => w.length > 2)
+                  .map((w) => w[0])
+                  .join("")
+                  .slice(0, 2)}
               </span>
             )}
           </div>
-          <h3 className="mt-4 font-display text-xl text-ink">{s.name}</h3>
+          <h3 className="mt-5 font-display text-base font-semibold text-ink">{s.name}</h3>
           <p className="mt-1 text-sm leading-snug text-ink-soft">{s.detail}</p>
-        </li>
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }
 
 export function PatentList() {
   return (
-    <ul className="border-t border-ink">
+    <ul className="grid gap-4 sm:grid-cols-3">
       {patents.map((p) => (
-        <li key={p.id} className="grid grid-cols-[8rem_1fr] items-baseline gap-4 border-b border-line py-5 sm:grid-cols-[14rem_1fr_auto]">
-          <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-mute">{p.region}</span>
-          <span className="font-display text-2xl tabular-nums text-ink">{p.id}</span>
-          <span className="hidden text-sm text-ink-soft sm:block">Granted</span>
+        <li key={p.id} className="rounded-2xl border border-line bg-white p-6">
+          <p className="font-display text-xl font-semibold tabular-nums text-ink">{p.id}</p>
+          <p className="mt-1 text-sm text-ink-soft">{p.region}, granted</p>
         </li>
       ))}
     </ul>
@@ -170,13 +178,22 @@ export function PatentList() {
 
 export function PeopleGrid({ people }: { people: Person[] }) {
   return (
-    <ul className="border-t border-ink">
+    <ul className="grid gap-4 lg:grid-cols-2">
       {people.map((p) => (
-        <li key={p.name} className="grid gap-5 border-b border-line py-8 sm:grid-cols-[7rem_1fr] lg:grid-cols-[7rem_17rem_1fr] lg:gap-8">
+        <li key={p.name} className="flex items-start gap-5 rounded-3xl border border-line bg-white p-6 sm:p-7">
           {p.photo ? (
-            <Image src={p.photo} alt={`Portrait of ${p.name}`} width={480} height={480} className="photo h-28 w-28 object-cover grayscale" />
+            <Image
+              src={p.photo}
+              alt={`Portrait of ${p.name}`}
+              width={480}
+              height={480}
+              className="h-20 w-20 shrink-0 rounded-2xl object-cover sm:h-24 sm:w-24"
+            />
           ) : (
-            <span aria-hidden className="grid h-28 w-28 place-items-center bg-mist font-display text-3xl text-ink-mute">
+            <span
+              aria-hidden
+              className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-lilac font-display text-2xl font-semibold text-brand sm:h-24 sm:w-24"
+            >
               {p.name
                 .split(",")[0]
                 .split(" ")
@@ -186,21 +203,22 @@ export function PeopleGrid({ people }: { people: Person[] }) {
             </span>
           )}
           <div>
-            <h3 className="font-display text-2xl leading-tight text-ink">{p.name}</h3>
-            <p className="mt-1 text-sm text-ink-soft">{p.role}</p>
+            <h3 className="font-display text-lg font-semibold leading-snug text-ink">{p.name}</h3>
+            <p className="text-sm font-medium text-brand">{p.role}</p>
+            {p.bio && <p className="mt-3 text-sm leading-relaxed text-ink-soft">{p.bio}</p>}
             {p.linkedin && (
               <a
                 href={p.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-block border-b border-ink font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink hover:border-signal hover:text-signal"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline"
               >
                 LinkedIn
-                <span className="sr-only"> profile of {p.name} (opens in a new tab)</span>
+                <span aria-hidden>↗</span>
+                <span className="sr-only">profile of {p.name} (opens in a new tab)</span>
               </a>
             )}
           </div>
-          {p.bio && <p className="max-w-2xl leading-relaxed text-ink-soft sm:col-span-2 lg:col-span-1">{p.bio}</p>}
         </li>
       ))}
     </ul>
@@ -217,8 +235,8 @@ export function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className={tone === "mist" ? "border-y border-ink bg-mist" : ""}>
-      <Container className="py-16 sm:py-24">{children}</Container>
+    <section id={id} className={tone === "mist" ? "border-y border-line bg-mist" : "bg-white"}>
+      <Container className="py-20 sm:py-28">{children}</Container>
     </section>
   );
 }

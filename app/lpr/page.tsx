@@ -51,21 +51,21 @@ export default function Lpr() {
               title="The complications go well beyond heartburn."
               lead="Early detection and characterization of reflux events can guide treatment. Today there is no affordable, non-invasive tool for it."
             />
-            <ul className="mt-8 flex flex-wrap gap-2.5">
+            <ul className="mt-8 grid gap-x-8 gap-y-2 sm:grid-cols-2">
               {complications.map((c) => (
-                <li key={c} className="border border-ink/50 px-3 py-1.5 text-sm text-ink">
+                <li key={c} className="border-b border-line py-2.5 text-ink">
                   {c}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden ">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
             <Image
               src="/photos/clinic-office.jpg"
               alt="A physician listening to a patient in a clinic office"
               fill
               sizes="(min-width: 1024px) 560px, 100vw"
-              className="photo object-cover"
+              className="object-cover"
             />
           </div>
         </div>
@@ -78,10 +78,9 @@ export default function Lpr() {
           lead="Current options are conventional pH probe studies, combined pH and multichannel intraluminal impedance (MII) studies, or empiric treatment with medication."
         />
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
-          {gaps.map((g, i) => (
-            <div key={g.t} className="border-t border-ink pt-5 pr-6">
-              <span className="font-mono text-xs text-signal">0{i + 1}</span>
-              <h3 className="mt-5 font-display text-2xl leading-tight text-ink">{g.t}</h3>
+          {gaps.map((g) => (
+            <div key={g.t} className="rounded-3xl border border-line bg-white p-8">
+              <h3 className="text-2xl font-semibold text-ink">{g.t}</h3>
               <p className="mt-3 leading-relaxed text-ink-soft">{g.d}</p>
             </div>
           ))}

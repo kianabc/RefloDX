@@ -23,20 +23,20 @@ export default function Contact() {
       />
       <Section>
         <div className="grid gap-14 lg:grid-cols-[1.3fr_1fr]">
-          <div className="border border-ink bg-white p-7 sm:p-10">
-            <h2 className="mb-7 font-display text-2xl leading-tight text-ink">Send a message</h2>
+          <div className="rounded-[2rem] border border-line bg-mist p-7 sm:p-10">
+            <h2 className="mb-7 text-2xl font-semibold text-ink">Send a message</h2>
             <ContactForm />
           </div>
           <div className="space-y-4">
-            <div className="border-t border-ink pt-5 pr-6">
-              <h2 className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-mute">Email</h2>
-              <a href={`mailto:${site.email}`} className="mt-3 block font-display text-3xl text-ink hover:text-signal">
+            <div className="rounded-3xl border border-line bg-white p-8">
+              <h2 className="text-lg font-semibold text-ink">Email</h2>
+              <a href={`mailto:${site.email}`} className="mt-3 block font-display text-2xl font-semibold text-brand hover:underline">
                 {site.email}
               </a>
             </div>
-            <div className="border-t border-ink pt-5 pr-6">
-              <h2 className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-mute">Our address</h2>
-              <address className="mt-3 font-display text-2xl not-italic leading-snug text-ink">
+            <div className="rounded-3xl border border-line bg-white p-8">
+              <h2 className="text-lg font-semibold text-ink">Our address</h2>
+              <address className="mt-3 font-display text-xl font-semibold not-italic leading-snug text-ink">
                 {site.legalName}
                 <br />
                 {site.address.street}
@@ -47,14 +47,14 @@ export default function Contact() {
                 href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-1.5 border-b border-ink py-0.5 text-sm font-medium text-ink hover:border-signal hover:text-signal"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
               >
                 Open in Google Maps <span aria-hidden>↗</span>
               </a>
             </div>
-            <div className="bg-ink p-8 text-paper">
-              <h2 className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-amber">Patients and families</h2>
-              <p className="mt-3 text-sm leading-relaxed text-paper/75">
+            <div className="rounded-3xl border border-line bg-night p-8 text-white">
+              <h2 className="text-lg font-semibold text-white">Patients and families</h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/75">
                 SondeFlux™ is not yet available. We cannot offer medical
                 advice. Please speak with your physician about any health
                 concerns.
