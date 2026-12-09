@@ -31,6 +31,23 @@ export default function Technology() {
       </PageHero>
 
       <Section>
+        <SectionHeading
+          title="Watch the overview."
+          lead="A six-minute introduction to the problem, the device and the team, including clinician perspectives."
+        />
+        <video
+          className="mt-10 aspect-video w-full rounded-3xl border border-line bg-night"
+          controls
+          playsInline
+          preload="none"
+          poster="/video/sondeflux-overview-poster.jpg"
+          aria-label="SondeFlux overview video"
+        >
+          <source src="/video/sondeflux-overview.mp4" type="video/mp4" />
+        </video>
+      </Section>
+
+      <Section tone="mist">
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div>
             <SectionHeading
@@ -41,7 +58,7 @@ export default function Technology() {
             <ul className="mt-8 space-y-4">
               {[
                 "Multiple single-point transducers are placed externally at several locations, or transverse planes.",
-                "Comparing the signal across planess which way the bolus is moving.",
+                "Comparing the signal across planes shows which way the bolus is moving.",
                 "Reflux is differentiated from swallowing and other events in the esophagus.",
               ].map((t) => (
                 <li key={t} className="flex gap-3 leading-relaxed text-ink-soft">
@@ -57,7 +74,7 @@ export default function Technology() {
         </div>
       </Section>
 
-      <Section tone="mist">
+      <Section>
         <SectionHeading
           eyebrow="What it is designed to measure"
           title="Four measurements per event."
@@ -73,7 +90,7 @@ export default function Technology() {
         </div>
       </Section>
 
-      <Section>
+      <Section tone="mist">
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] lg:aspect-[4/4.6]">
             <Image
@@ -107,14 +124,14 @@ export default function Technology() {
         </div>
       </Section>
 
-      <Section tone="mist">
+      <Section>
         <SectionHeading eyebrow="Compared with current methods" title="Compared with current methods." />
         <div className="mt-12">
           <ComparisonTable />
         </div>
       </Section>
 
-      <Section>
+      <Section tone="mist">
         <SectionHeading
           eyebrow="Intellectual property"
           title="Patents."
