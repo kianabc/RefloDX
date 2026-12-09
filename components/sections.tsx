@@ -143,7 +143,14 @@ export function SupporterGrid() {
         <div key={s.name} className="flex flex-col rounded-2xl border border-line bg-white p-6">
           <div className="flex h-16 items-center">
             {s.logo ? (
-              <Image src={s.logo} alt="" width={120} height={120} className="h-16 w-auto object-contain" />
+              <Image
+                src={s.logo}
+                alt=""
+                width={360}
+                height={120}
+                unoptimized={s.logo.endsWith(".svg")}
+                className="max-h-16 w-auto max-w-full object-contain object-left"
+              />
             ) : (
               <span className="grid h-12 w-12 place-items-center rounded-xl bg-lilac font-display text-lg font-bold text-brand">
                 {s.name
@@ -180,19 +187,19 @@ export function PeopleGrid({ people }: { people: Person[] }) {
   return (
     <ul className="grid gap-4 lg:grid-cols-2">
       {people.map((p) => (
-        <li key={p.name} className="flex items-start gap-5 rounded-3xl border border-line bg-white p-6 sm:p-7">
+        <li key={p.name} className="flex flex-col items-start gap-5 rounded-3xl sm:flex-row sm:gap-6 border border-line bg-white p-6 sm:p-7">
           {p.photo ? (
             <Image
               src={p.photo}
               alt={`Portrait of ${p.name}`}
               width={480}
               height={480}
-              className="h-20 w-20 shrink-0 rounded-2xl object-cover sm:h-24 sm:w-24"
+              className="h-36 w-36 shrink-0 rounded-2xl border border-line object-cover sm:h-40 sm:w-40"
             />
           ) : (
             <span
               aria-hidden
-              className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-lilac font-display text-2xl font-semibold text-brand sm:h-24 sm:w-24"
+              className="grid h-36 w-36 shrink-0 place-items-center rounded-2xl bg-lilac font-display text-4xl font-semibold text-brand sm:h-40 sm:w-40"
             >
               {p.name
                 .split(",")[0]

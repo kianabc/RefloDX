@@ -82,6 +82,7 @@ export const leadership: Person[] = [
   {
     name: "David Clark Dobson",
     role: "Software Engineer",
+    photo: "/team/david-clark-dobson.jpg",
     linkedin: "https://www.linkedin.com/in/david-clark-dobson-6a9b5a32/",
   },
 ];
@@ -90,11 +91,13 @@ export const board: Person[] = [
   {
     name: "Andrew Gotshalk",
     role: "Board Member",
+    photo: "/team/andrew-gotshalk.jpg",
     linkedin: "https://www.linkedin.com/in/andrew-gotshalk-7814433/",
   },
   {
     name: "Theodore Espiritu",
     role: "Board Observer",
+    photo: "/team/theodore-espiritu.jpg",
     linkedin: "https://www.linkedin.com/in/theodoreespiritu/",
   },
 ];
@@ -135,10 +138,12 @@ export const supporters = [
   {
     name: "State of Utah",
     detail: "Technology Acceleration Program (TAP) grant",
+    logo: "/brand/utah-goeo.png",
   },
   {
     name: "University of Utah",
     detail: "Spun out of the Center for Medical Innovation",
+    logo: "/brand/university-of-utah.svg",
   },
 ];
 
