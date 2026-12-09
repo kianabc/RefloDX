@@ -5,7 +5,7 @@ import { sendInquiry, subscribe, type FormState } from "@/app/actions";
 import { inquiryTypes } from "@/lib/site";
 
 const field =
-  "w-full rounded-xl border border-line bg-white px-4 py-3 text-[0.95rem] text-ink placeholder:text-ink-mute/70 transition-colors focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10";
+  "w-full border border-ink/40 bg-white px-4 py-3 text-[0.95rem] text-ink placeholder:text-ink-mute/70 focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink";
 const label = "mb-1.5 block text-sm font-medium text-ink";
 
 function Status({ state }: { state: FormState }) {
@@ -13,8 +13,8 @@ function Status({ state }: { state: FormState }) {
   return (
     <p
       role="status"
-      className={`rounded-xl px-4 py-3 text-sm ${
-        state.ok ? "bg-lilac text-brand-deep" : "bg-[#fff1ec] text-[#a3300f]"
+      className={`border-l-2 px-4 py-3 text-sm ${
+        state.ok ? "border-ink bg-mist text-ink" : "border-signal bg-white text-[#a3300f]"
       }`}
     >
       {state.message}
@@ -77,7 +77,7 @@ export function ContactForm({ defaultType }: { defaultType?: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex items-center justify-center rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgb(93_38_133/0.6)] transition-all hover:-translate-y-0.5 hover:bg-brand-deep disabled:opacity-60"
+        className="bg-ink px-7 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-brand disabled:opacity-60"
       >
         {pending ? "Sending…" : "Send message"}
       </button>
@@ -109,9 +109,9 @@ export function SubscribeForm() {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand disabled:opacity-60"
+          className="bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-brand disabled:opacity-60"
         >
-          {pending ? "Adding…" : "Keep me informed"}
+          {pending ? "Adding…" : "Subscribe"}
         </button>
       </div>
       <Status state={state} />

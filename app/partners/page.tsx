@@ -43,7 +43,7 @@ export default function Partners() {
     <>
       <PageHero
         eyebrow="Investors & partners"
-        title="A patented path to non-invasive reflux diagnostics."
+        title="A patented, noninvasive reflux test, now in clinical validation."
         lead="RefloDx is an R&D company building SondeFlux™: an ultrasound-based system designed to replace catheter studies with objective data gathered at home."
       >
         <ButtonLink href="#inquire">
@@ -55,25 +55,24 @@ export default function Partners() {
       </PageHero>
 
       <Section>
-        <SectionHeading eyebrow="Why RefloDx" title="The case in six points." />
+        <SectionHeading eyebrow="Why RefloDx" title="Why this company, in brief." />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {thesis.map((x, i) => (
-            <div key={x.t} className="reveal rounded-3xl border border-line bg-white p-8 transition-colors hover:border-brand-soft">
-              <span className="font-display text-sm font-semibold text-signal">0{i + 1}</span>
-              <h3 className="mt-5 text-xl font-semibold text-ink">{x.t}</h3>
+            <div key={x.t} className="border-t border-ink pt-5 pr-6">
+              <span className="font-mono text-xs text-signal">0{i + 1}</span>
+              <h3 className="mt-5 font-display text-2xl leading-tight text-ink">{x.t}</h3>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft">{x.d}</p>
             </div>
           ))}
         </div>
       </Section>
 
-      <section className="relative overflow-hidden bg-night">
-        <div aria-hidden className="chart-grid-dark absolute inset-0" />
+      <section className="bg-ink">
         <div className="relative mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
           <SectionHeading
             tone="dark"
             eyebrow="The opportunity"
-            title="Most patients are treated on a presumption."
+            title="Most patients are treated without a test."
             lead="Clinical consensus now recommends objective evidence of reflux before long-term drug treatment. The best current test is an invasive catheter that few patients can access."
           />
           <dl className="mt-14 grid gap-4 lg:grid-cols-3">
@@ -82,13 +81,13 @@ export default function Partners() {
               { v: "<5%", l: "of patients have access to current catheter-based reflux testing" },
               { v: "$70B", l: "estimated 2026 U.S. healthcare expense to work up symptoms and treat LPR" },
             ].map((x) => (
-              <div key={x.v} className="reveal rounded-3xl border border-white/10 bg-white/[0.04] p-8">
-                <dd className="font-display text-5xl font-semibold text-white">{x.v}</dd>
-                <dt className="mt-3 text-sm leading-relaxed text-white/65">{x.l}</dt>
+              <div key={x.v} className="border-t border-paper/40 pt-5 pr-6">
+                <dd className="font-display text-6xl text-paper">{x.v}</dd>
+                <dt className="mt-3 text-sm leading-relaxed text-paper/65">{x.l}</dt>
               </div>
             ))}
           </dl>
-          <p className="mt-6 text-xs text-white/45">
+          <p className="mt-6 text-xs text-paper/45">
             Figures as cited, with references, in the RefloDx press release of October 22, 2026.
           </p>
         </div>
@@ -104,17 +103,17 @@ export default function Partners() {
             />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="reveal rounded-3xl border border-line bg-mist p-7">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-mute">Investors</h3>
-              <ul className="mt-4 space-y-2.5 font-display font-semibold text-ink">
+            <div className="border-t border-ink pt-5">
+              <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-mute">Investors</h3>
+              <ul className="mt-4 space-y-2.5 font-display text-xl text-ink">
                 {investors.map((i) => (
                   <li key={i}>{i}</li>
                 ))}
               </ul>
             </div>
-            <div className="reveal rounded-3xl border border-line bg-mist p-7">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-mute">Clinical collaborators</h3>
-              <ul className="mt-4 space-y-2.5 font-display font-semibold text-ink">
+            <div className="border-t border-ink pt-5">
+              <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-mute">Clinical collaborators</h3>
+              <ul className="mt-4 space-y-2.5 font-display text-xl text-ink">
                 {collaborators.map((i) => (
                   <li key={i}>{i}</li>
                 ))}
@@ -134,7 +133,7 @@ export default function Partners() {
       <Section>
         <SectionHeading
           eyebrow="Support to date"
-          title="Backed by competitive, non-dilutive awards too."
+          title="Federal and state awards."
         />
         <div className="mt-12">
           <SupporterGrid />
@@ -146,21 +145,21 @@ export default function Partners() {
           <div>
             <SectionHeading
               eyebrow="Utah med-tech"
-              title="Rooted in the Wasatch Front."
+              title="Based in Utah."
               lead="RefloDx spun out of the University of Utah's Center for Medical Innovation and draws on a thriving regional network of entrepreneurs, regulatory experts, and engineers."
             />
-            <div className="reveal relative mt-10 aspect-[16/10] overflow-hidden rounded-[2rem]">
+            <div className="relative mt-10 aspect-[16/10] overflow-hidden ">
               <Image
                 src="/photos/salt-lake-valley.jpg"
                 alt="Aerial view of the Salt Lake Valley beneath snow-covered mountains"
                 fill
                 sizes="(min-width: 1024px) 520px, 100vw"
-                className="object-cover"
+                className="photo object-cover"
               />
             </div>
           </div>
-          <div id="inquire" className="reveal scroll-mt-28 self-start rounded-[2rem] border border-line bg-white p-7 sm:p-10">
-            <h2 className="text-2xl font-semibold text-ink">Request investor or partner materials</h2>
+          <div id="inquire" className="scroll-mt-28 self-start border border-ink bg-white p-7 sm:p-10">
+            <h2 className="font-display text-2xl leading-tight text-ink">Request investor or partner materials</h2>
             <p className="mb-7 mt-2 text-ink-soft">We respond to every qualified inquiry.</p>
             <ContactForm defaultType="Investor" />
           </div>

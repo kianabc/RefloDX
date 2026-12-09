@@ -39,26 +39,26 @@ export default function News() {
     <>
       <PageHero
         eyebrow="News"
-        title="Milestones and updates."
+        title="News."
         lead="Funding, clinical progress, and coverage of the RefloDx team."
       />
       <Section>
         <div className="grid gap-14 lg:grid-cols-[1.5fr_1fr]">
           <ul className="space-y-4">
             {posts.map((p) => (
-              <li key={p.title} className="reveal rounded-3xl border border-line bg-white p-8">
+              <li key={p.title} className="border-t border-ink pt-5 pr-6">
                 <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider">
-                  <span className="rounded-full bg-lilac px-3 py-1 text-brand">{p.tag}</span>
+                  <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-signal">{p.tag}</span>
                   <span className="text-ink-mute">{p.date}</span>
                 </div>
-                <h2 className="mt-4 text-2xl font-semibold leading-tight text-ink">{p.title}</h2>
+                <h2 className="mt-4 font-display text-2xl leading-tight text-ink">{p.title}</h2>
                 <p className="mt-2 leading-relaxed text-ink-soft">{p.body}</p>
                 {p.href && (
                   <a
                     href={p.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+                    className="mt-4 inline-flex items-center gap-1.5 border-b border-ink py-0.5 text-sm font-medium text-ink hover:border-signal hover:text-signal"
                   >
                     Read more <span aria-hidden>↗</span>
                   </a>
@@ -67,18 +67,18 @@ export default function News() {
             ))}
           </ul>
           <aside className="space-y-4 self-start lg:sticky lg:top-28">
-            <div className="reveal rounded-3xl border border-line bg-mist p-8">
+            <div className="border-t border-ink pt-5">
               <SectionHeading title={<span className="text-2xl">Get updates by email</span>} />
               <p className="mb-5 mt-3 text-sm leading-relaxed text-ink-soft">
                 We write only when there is real news.
               </p>
               <SubscribeForm />
             </div>
-            <div className="reveal rounded-3xl border border-line bg-white p-8">
-              <h2 className="font-display text-lg font-semibold text-ink">Media inquiries</h2>
+            <div className="border-t border-ink pt-5 pr-6">
+              <h2 className="font-display text-xl text-ink">Media inquiries</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                 Write to{" "}
-                <a href={`mailto:${site.email}`} className="font-medium text-brand hover:underline">
+                <a href={`mailto:${site.email}`} className="border-b border-ink text-ink hover:border-signal hover:text-signal">
                   {site.email}
                 </a>
                 .

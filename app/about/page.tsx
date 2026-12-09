@@ -57,10 +57,10 @@ export default function About() {
           <div>
             <SectionHeading
               eyebrow="Our story"
-              title="An R&D company at its core."
+              title="An engineering company that started in the clinic."
               lead="Through collaboration with clinicians, we saw the problems with the so-called gold standard for detecting reflux. Its highly invasive nature put us on a path to devices that are non-invasive and still give clinicians quantitative data."
             />
-            <p className="reveal mt-6 leading-relaxed text-ink-soft">
+            <p className="mt-6 leading-relaxed text-ink-soft">
               Our founders bring engineering depth across electrical, computer,
               mechanical, chemical, and biomedical disciplines, along with
               experience in medicine, material science, medical device design,
@@ -70,27 +70,27 @@ export default function About() {
               Utah and the State of Utah.
             </p>
           </div>
-          <div className="reveal relative aspect-[4/5] overflow-hidden rounded-[2rem] lg:aspect-[4/4.4]">
+          <div className="relative aspect-[4/5] overflow-hidden  lg:aspect-[4/4.4]">
             <Image
               src="/photos/engineering-bench.jpg"
               alt="Engineers testing an electronic prototype at a lab bench"
               fill
               sizes="(min-width: 1024px) 500px, 100vw"
-              className="object-cover"
+              className="photo object-cover"
             />
           </div>
         </div>
       </Section>
 
       <Section tone="mist">
-        <SectionHeading eyebrow="Milestones" title="How we got here." />
+        <SectionHeading eyebrow="Milestones" title="Company history." />
         <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {timeline.map((m) => (
-            <li key={m.t} className="reveal relative rounded-3xl border border-line bg-white p-8">
-              <span className="inline-block rounded-full bg-lilac px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand">
+            <li key={m.t} className="relative border-t border-ink pt-5 pr-6">
+              <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-signal">
                 {m.when}
               </span>
-              <h3 className="mt-5 text-xl font-semibold text-ink">{m.t}</h3>
+              <h3 className="mt-5 font-display text-2xl leading-tight text-ink">{m.t}</h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{m.d}</p>
             </li>
           ))}
@@ -98,20 +98,20 @@ export default function About() {
       </Section>
 
       <Section>
-        <SectionHeading eyebrow="Leadership" title="The team." />
+        <SectionHeading eyebrow="Leadership" title="Team." />
         <div className="mt-12">
           <PeopleGrid people={leadership} />
         </div>
-        <h3 className="reveal mt-16 text-xs font-semibold uppercase tracking-[0.18em] text-ink-mute">Board</h3>
+        <h3 className="mt-16 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-mute">Board</h3>
         <div className="mt-5">
           <PeopleGrid people={board} />
         </div>
-        <h3 className="reveal mt-16 text-xs font-semibold uppercase tracking-[0.18em] text-ink-mute">
+        <h3 className="mt-16 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-mute">
           Clinical advisory board specialties
         </h3>
-        <ul className="reveal mt-5 flex flex-wrap gap-2.5">
+        <ul className="mt-5 flex flex-wrap gap-2.5">
           {advisorySpecialties.map((s) => (
-            <li key={s} className="rounded-full border border-line bg-mist px-5 py-2.5 text-sm font-medium text-ink">
+            <li key={s} className="border border-ink/50 px-3 py-1.5 text-sm text-ink">
               {s}
             </li>
           ))}
@@ -121,7 +121,7 @@ export default function About() {
       <Section tone="mist">
         <SectionHeading
           eyebrow="Partners"
-          title="Proud to be supported by."
+          title="Supporters."
           lead="RefloDx is supported by the National Science Foundation and the State of Utah, and has been supported by USTAR."
         />
         <div className="mt-12">

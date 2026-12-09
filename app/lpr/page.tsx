@@ -39,7 +39,7 @@ export default function Lpr() {
     <>
       <PageHero
         eyebrow="The clinical need"
-        title="Everyone refluxes. The question is how much, and when."
+        title="Everyone refluxes. What matters is how much, and when."
         lead="Laryngopharyngeal reflux (LPR) is the retrograde entry of gastric contents into the upper esophagus. It is a normal physiologic event. In excess, it is associated with serious complications."
       />
 
@@ -48,24 +48,24 @@ export default function Lpr() {
           <div>
             <SectionHeading
               eyebrow="What is at stake"
-              title="Associated with complications well beyond heartburn."
+              title="The complications go well beyond heartburn."
               lead="Early detection and characterization of reflux events can guide treatment. Today there is no affordable, non-invasive tool for it."
             />
-            <ul className="reveal mt-8 flex flex-wrap gap-2.5">
+            <ul className="mt-8 flex flex-wrap gap-2.5">
               {complications.map((c) => (
-                <li key={c} className="rounded-full border border-line bg-mist px-4 py-2 text-sm font-medium text-ink">
+                <li key={c} className="border border-ink/50 px-3 py-1.5 text-sm text-ink">
                   {c}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="reveal relative aspect-[4/3] overflow-hidden rounded-[2rem]">
+          <div className="relative aspect-[4/3] overflow-hidden ">
             <Image
               src="/photos/clinic-office.jpg"
               alt="A physician listening to a patient in a clinic office"
               fill
               sizes="(min-width: 1024px) 560px, 100vw"
-              className="object-cover"
+              className="photo object-cover"
             />
           </div>
         </div>
@@ -79,9 +79,9 @@ export default function Lpr() {
         />
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {gaps.map((g, i) => (
-            <div key={g.t} className="reveal rounded-3xl border border-line bg-white p-8">
-              <span className="font-display text-sm font-semibold text-signal">0{i + 1}</span>
-              <h3 className="mt-5 text-2xl font-semibold text-ink">{g.t}</h3>
+            <div key={g.t} className="border-t border-ink pt-5 pr-6">
+              <span className="font-mono text-xs text-signal">0{i + 1}</span>
+              <h3 className="mt-5 font-display text-2xl leading-tight text-ink">{g.t}</h3>
               <p className="mt-3 leading-relaxed text-ink-soft">{g.d}</p>
             </div>
           ))}
@@ -91,7 +91,7 @@ export default function Lpr() {
       <Section>
         <SectionHeading
           eyebrow="A different approach"
-          title="What a non-invasive alternative could change."
+          title="What a noninvasive test could change."
           lead="SondeFlux is being developed to provide standardized, objective evidence that correlates symptoms with LPR, from a home setting."
         />
         <div className="mt-12">
@@ -100,7 +100,7 @@ export default function Lpr() {
       </Section>
 
       <Section tone="mist">
-        <SectionHeading eyebrow="Questions" title="Frequently asked." />
+        <SectionHeading eyebrow="Questions" title="Common questions." />
         <div className="mt-12">
           <FaqList />
         </div>

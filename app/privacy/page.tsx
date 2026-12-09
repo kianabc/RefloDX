@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy" };
 export default function Privacy() {
   return (
     <Container className="max-w-3xl py-20 sm:py-28">
-      <p className="rounded-xl bg-[#fff1ec] px-4 py-3 text-sm text-[#a3300f]">
+      <p className="bg-[#fff1ec] px-4 py-3 text-sm text-[#a3300f]">
         Draft for legal review. Replace with counsel-approved text before launch.
       </p>
       <h1 className="mt-8 text-4xl font-semibold text-ink sm:text-5xl">Privacy</h1>
@@ -32,7 +32,7 @@ export default function Privacy() {
         <p>
           You can ask us to update or delete your information, or to stop
           sending updates, by writing to{" "}
-          <a className="font-medium text-brand hover:underline" href={`mailto:${site.email}`}>
+          <a className="border-b border-ink text-ink hover:border-signal hover:text-signal" href={`mailto:${site.email}`}>
             {site.email}
           </a>
           .
